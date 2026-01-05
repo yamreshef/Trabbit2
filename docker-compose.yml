@@ -1,0 +1,14 @@
+version: '3'
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+      - data_volume:/data
+    environment:
+      - DATABASE_URL=sqlite:////data/habit_tracker.db
+
+volumes:
+  data_volume:
